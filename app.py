@@ -2,6 +2,7 @@ from flask import Flask, jsonify
 import socket
 import logging
 logging.basicConfig(level=logging.INFO)
+print("hi")
 
 app = Flask(__name__)
 
