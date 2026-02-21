@@ -19,12 +19,16 @@ jobs:
           username: ${{ secrets.DOCKER_USERNAME }}
           password: ${{ secrets.DOCKER_PASSWORD }}
 
+      # Create image name (reliable method)
+      - name: Set Image Name
+        run: echo "IMAGE_NAME=${GITHUB_REPOSITORY,,}" >> $GITHUB_ENV
+
       # Build Docker image
       - name: Build Image
         run: |
-          docker build -t ${{ secrets.DOCKER_USERNAME }}/${{ github.event.repository.name }}:latest .
+          docker build -t $IMAGE_NAME:latest .
 
       # Push Docker image
       - name: Push Image
         run: |
-          docker push ${{ secrets.DOCKER_USERNAME }}/${{ github.event.repository.name }}:latest
+          docker push $IMAGE_NAME:latest
